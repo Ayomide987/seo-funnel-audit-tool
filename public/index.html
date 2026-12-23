@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO &amp; Funnel Audit Tool — Portfolio Lab</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>SEO &amp; Funnel Audit Tool</h1>
+  <p class="sub">Paste a landing page or enter a URL. Get an SEO score, a conversion score,
+  and a prioritised fix list — quick wins first. <strong>Portfolio lab</strong> by Ayomide Titus Alonge.
+  Heuristic checks only: scores do not predict Google rankings.</p>
+</header>
+<main>
+  <section class="card">
+    <div class="row">
+      <button id="load-poor" type="button">Load poor fixture</button>
+      <button id="load-strong" type="button">Load strong fixture</button>
+      <span class="hint">Fictional demo brands, for comparison.</span>
+    </div>
+    <label>Page URL (fetched server-side, SSRF-guarded)
+      <input id="url" type="url" placeholder="https://example.com/landing-page">
+    </label>
+    <label>…or paste HTML
+      <textarea id="html" rows="10" placeholder="<!DOCTYPE html>…"></textarea>
+    </label>
+    <label>Target keyword (optional)
+      <input id="keyword" type="text" placeholder="online tutoring">
+    </label>
+    <button id="run" class="primary" type="button">Run audit</button>
+    <p id="error" class="error" role="alert"></p>
+  </section>
+
+  <section id="results" class="card" hidden>
+    <div class="scores">
+      <div class="score"><span id="score-seo">–</span><small>SEO</small></div>
+      <div class="score"><span id="score-funnel">–</span><small>Funnel</small></div>
+      <div class="score overall"><span id="score-overall">–</span><small>Overall</small></div>
+    </div>
+    <p id="summary" class="hint"></p>
+    <div class="row">
+      <button id="download-md" type="button">Download Markdown report</button>
+      <button id="download-json" type="button">Download JSON</button>
+      <label class="inline">Show
+        <select id="filter">
+          <option value="fixes">Fixes only</option>
+          <option value="all">All checks</option>
+          <option value="seo">SEO only</option>
+          <option value="funnel">Funnel only</option>
+        </select>
+      </label>
+    </div>
+    <ol id="findings"></ol>
+  </section>
+</main>
+<footer>Zero dependencies · Node.js built-ins only · Lab project — verify findings in Search Console &amp; analytics.</footer>
+<script src="/app.js"></script>
+</body>
+</html>
